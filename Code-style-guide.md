@@ -37,6 +37,7 @@ so we need to build in some added space in setting MOM6 guidelines:
 - Local variable declarations appear after all the dummy argument declarations, and in the case of a function the return value. We often use `  ! Local variables` to delineate between the argument and local variable declarations.
 - Local variables should preferably be descriptive multi-character names meaningful in their context, e.g. `del_rho_int` (delta rho at interface).
  - If using a highly abbreviated or short name, the declaration **MUST** be commented.
+ - Units should be provided in the comments describing real variables.
  - Multi-word names should use [snake_case](https://en.wikipedia.org/wiki/Snake_case) (e.g. `delta_rho`).
    - snake_case admittedly used more characters than [camelCase](https://en.wikipedia.org/wiki/CamelCase) but unfortunately doxygen interprets the Fortran standard too literally and throws away any attempts to use CamelCase. We briefly adopted CamelCase for new code but are systematically replacing it as we [[doxygen]]-ize existing code.
 
@@ -128,7 +129,7 @@ Ideally, the order of operation should be chosen to give the best accuracy.  For
 
 Not only does this impact reproducibility, but the second choice is more accurate and avoids a potential division by zero.
 
-All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.
+All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.  In some cases the order of sums can be chosen to give expressions that yield identical answers if the underlying horizontal coordinate is rotated by 90 or 180 degrees, which would define the preferred order of operations.
 
 We avoid the Fortran `sum()` function since the result is dependent on the order of operations within the summation. Using explicit loops allows us to define the order of summation. So
 ```
