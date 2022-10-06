@@ -4,6 +4,6 @@ In case you are looking for installation instructions, we keep those at [NOAA-GF
 
 This wiki is used for technical pages (e.g. code style, doxygen syntax, etc.).
 
-MOM6 [API documentation](https://noaa-gfdl.github.io/MOM6/APIs/) is generated using [[Doxygen]].
+MOM6 [API documentation](https://mom6.readthedocs.io/en/main/apiref.html) is generated using [[Doxygen]].
 
 The [MOM6 repository policies](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies) document is now hosted on the MOM6-examples wiki.
