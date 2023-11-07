@@ -131,7 +131,9 @@ Not only does this impact reproducibility, but the second choice is more accurat
 
 All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.  In some cases the order of sums can be chosen to give expressions that yield identical answers if the underlying horizontal coordinate is rotated by 90 or 180 degrees, which would define the preferred order of operations.
 
-We avoid the Fortran `sum()` function since the result is dependent on the order of operations within the summation. Using explicit loops allows us to define the order of summation. So
+### `sum()` intrinsic
+
+We avoid the Fortran `sum()` intrinsic since the result is dependent on the order of operations within the summation. Using explicit loops allows us to define the order of summation. So
 ```
 a = sum(b(:))
 ```
@@ -142,6 +144,7 @@ do k = 1, nz
   a = a + b(k)
 enddo
 ```
+The `prod()` and `matmul()` intrinsics should also not be used.
 
 
 ### Global summation
