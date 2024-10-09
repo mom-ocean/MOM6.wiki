@@ -180,3 +180,9 @@ Use of transcendental functions, such as trigonometric functions, non-integer po
 ### Exponent operator
 
 The exponent operator, `a**b` should be used sparingly, since compilers will often internally replace it with `pow(a, b)`, which is often computed as a transcendental function, `exp(b * log(a))`.  Even small integral power, such as `a**3`, have been known to be replaced with `pow(a, 3)`.  To maximize reproducibility, integral powers should be explicitly computed, e.g. `a3 = a * a * a`.
+
+Square roots (`a**0.5`) should always use the `sqrt()` intrinsic.  An IEEE-754 compliant `sqrt` function must be exactly rounded.
+
+Cube roots (`a**(1./3.)`) should be avoided, the MOM6 intrinsic `cuberoot` should be used.  This is not exactly rounded, but it is reproducible.
+
+Other fractional powers can use the exponent operator, but be aware that results may not be reproducible over time and may impact future production simulations.
