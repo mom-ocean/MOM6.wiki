@@ -131,6 +131,7 @@ Not only does this impact reproducibility, but the second choice is more accurat
 
 All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.  In some cases the order of sums can be chosen to give expressions that yield identical answers if the underlying horizontal coordinate is rotated by 90 or 180 degrees, which would define the preferred order of operations.
 
+
 ### `sum()` intrinsic
 
 We avoid the Fortran `sum()` intrinsic since the result is dependent on the order of operations within the summation. Using explicit loops allows us to define the order of summation. So
@@ -171,6 +172,11 @@ In single precision, if `a = b = 1 + 2**-23` and `c = 1.5`, then the following c
 Parentheses in multiplication operations are currently not enforced, but contributors should consider using them when applicable.
 
 
-### Trascendental functions
+### Transcendental functions
 
 Use of transcendental functions, such as trigonometric functions, non-integer powers, and logarithms, are often implementation-dependent and should be avoided when possible.
+
+
+### Exponent operator
+
+The exponent operator, `a**b` should be used sparingly, since compilers will often internally replace it with `pow(a, b)`, which is often computed as a transcendental function, `exp(b * log(a))`.  Even small integral power, such as `a**3`, have been known to be replaced with `pow(a, 3)`.  To maximize reproducibility, integral powers should be explicitly computed, e.g. `a3 = a * a * a`.
