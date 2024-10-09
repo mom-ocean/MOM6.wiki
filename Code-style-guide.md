@@ -184,5 +184,3 @@ The exponent operator, `a**b` should be used sparingly, since compilers will oft
 Square roots (`a**0.5`) should always use the `sqrt()` intrinsic.  An IEEE-754 compliant `sqrt` function must be exactly rounded.
 
 Cube roots (`a**(1./3.)`) should be avoided, the MOM6 intrinsic `cuberoot` should be used.  This is not exactly rounded, but it is reproducible.
-
-Other fractional powers can use the exponent operator, but be aware that results may not be reproducible over time and may impact future production simulations.
