@@ -39,7 +39,7 @@ so we need to build in some added space in setting MOM6 guidelines:
  - If using a highly abbreviated or short name, the declaration **MUST** be commented.
  - Units should be provided in the comments describing real variables.
  - Multi-word names should use [snake_case](https://en.wikipedia.org/wiki/Snake_case) (e.g. `delta_rho`).
-   - snake_case admittedly used more characters than [camelCase](https://en.wikipedia.org/wiki/CamelCase) but unfortunately doxygen interprets the Fortran standard too literally and throws away any attempts to use CamelCase. We briefly adopted CamelCase for new code but are systematically replacing it as we [[doxygen]]-ize existing code.
+   - snake_case admittedly used more characters than [camelCase](https://en.wikipedia.org/wiki/CamelCase) but unfortunately Doxygen interprets the Fortran standard too literally and throws away any attempts to use CamelCase. We briefly adopted CamelCase for new code but are systematically replacing it as we [[Doxygen]]-ize existing code.
 
 ## Block constructs
 
@@ -91,7 +91,7 @@ so we need to build in some added space in setting MOM6 guidelines:
 ## Documentation in code
 
 - Do it when you are writing the code in the first place!
-- All subroutines, functions, arguments, and elements of public types should be described in with dOxygen comments.
+- All subroutines, functions, arguments, and elements of public types should be described in with Doxygen comments.
 - All real variables should have a full physical description, including units.
 - All comments should be clearly written and grammatically correct; American spelling is preferred.
 
