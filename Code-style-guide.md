@@ -26,7 +26,7 @@ and
           var = expression
         endif
 ```
-should have the same indenting on `var = expression` so that there would be no need to change the indenting if another statement were added to the `if` block.
+should have the same indenting on `var = expression` so that there would be no need to change the indenting if another statement were added to the `if` block, or if the latter expression were converted to the former.
 - No white space between a function name and the opening parenthesis
 - White space after all language token
   - `if(a==0)` is legal fortran but bad style. Use `if (a==0)` instead.
@@ -35,6 +35,7 @@ should have the same indenting on `var = expression` so that there would be no n
   - `a = b` is strongly preferred over `a=b`
     - One exception is loop indices, where `do i=is,ie` is acceptable
   - `call fn(arg1, arg_name=a)` is strongly preferred over `call fn(arg1, arg_name = a)`
+- Use a space after the comma separating subroutine or function arguments in calls and declarations (e.g., `call fn(arg1, arg2, arg3)`), but usually not after the comma separating array indices for multidimensional arrays (e.g., `A(i,j,k) = B(i,j,k)`).
 
 ## Line length
 
