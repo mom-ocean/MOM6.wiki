@@ -15,6 +15,18 @@ standards have been adopted in an attempt to promote harmony and clarity.
 - Preferred indent is 2 spaces
   - "preferred" might understate the reaction invoked by other indent amounts! :wink:
 - Continuation lines should be indented at least 4 spaces, but more space can be used if it helps align lines
+  - One exception is the continuation line after a simple `if` test with no `then`, which could be 2 space indent as though the `then` and `endif` were present.  I.e.,
+```
+        if (test) &
+          var = expression
+```
+and
+```
+        if (test) then
+          var = expression
+        endif
+```
+should have the same indenting on `var = expression` so that there would be no need to change the indenting if another statement were added to the `if` block.
 - No white space between a function name and the opening parenthesis
 - White space after all language token
   - `if(a==0)` is legal fortran but bad style. Use `if (a==0)` instead.
